@@ -196,3 +196,9 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Remote main synchronization (2026-12-07)
+
+- `python -m pytest -q`: failed during collection because `defusedxml` and `cv2` are missing from the active Python environment.
+- `python -m dms_lab demo rehearse --mode offline`: failed because `defusedxml` is missing.
+- Live rehearsal was not run; no server use was requested.
