@@ -58,14 +58,3 @@ python -m dms_lab check --input work/verify_sub_after --out work/verify_sub_repo
 
 Ghi chú kiểm thử mã nguồn & offline demo: `python -m pytest -q` (`84 passed, 1 skipped`) và `python -m dms_lab demo rehearse --mode offline` (`PASS`).
 
-## 4. Bảng đóng góp
-
-| Thành viên / Tác nhân | Vai trò                           | Đóng góp cụ thể                                                                                                                                              |
-| --------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Nguyễn Hải Đăng       | Trưởng nhóm, điều phối & tích hợp | Thiết lập và quản lý CVAT/môi trường, điều phối tiến độ, tổng hợp các exports, kiểm tra đầu ra và hoàn thiện báo cáo nộp.                                    |
-| Nguyễn Tuấn Hưng      | Gán chính `g01-c1`                | Gán state/event cho clip `c1` và landmark cho 3 ảnh anchor tổng hợp cùng ảnh LaPa tương ứng; xuất bản chính để đối chiếu overlap.                            |
-| Đặng Minh Quân        | Gán chính `g01-c2`                | Gán state/event cho clip `c2` và landmark cho 3 ảnh anchor tổng hợp cùng ảnh LaPa tương ứng.                                                                 |
-| Đặng Quốc Thái        | Gán chính `g01-c3`                | Gán state/event cho clip `c3` và landmark cho 3 ảnh anchor tổng hợp cùng ảnh LaPa tương ứng.                                                                 |
-| Cao Quang Linh        | Gán độc lập `replica 2`           | Tự gán overlap `r2` cho `g01-c1` và 3 ảnh anchor tổng hợp, không xem nhãn chính và không sử dụng AI; kết quả được dùng để tính đồng thuận và hỗ trợ phân xử. |
-
-Các thành viên phối hợp rà soát QC theo phần việc được giao; người phụ trách chính tổng hợp kết quả và chốt báo cáo.
