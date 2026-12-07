@@ -22,7 +22,7 @@ Thư mục `submission/` chứa toàn bộ nhãn chuẩn hóa, tệp xuất CVAT
 - `qc/`:
   - `before/` và `after/`: `issues.csv`, `summary.json`, `report.html` của 2 lượt kiểm tra.
   - `review_log.csv`, `agreement.json`, `agreement_after_rework.json`, `adjudication.csv`, `r2_provenance.md`, `cp4_comparison.json`, `cp5_decision.md`, `final_geometry_fixes.csv`, `final_visual_review.md`, `qc_form.csv`, `qc_input_before.yaml`, `qc_input_after.yaml`, `qc_summary.json`, `visual_review_samples.json`.
-- `report.md`: báo cáo phân tích ca khó, số liệu trước/sau sửa, kết quả đồng thuận/phân xử và hạn chế.
+- `REPORT.md`: báo cáo phân tích ca khó, số liệu trước/sau sửa, kết quả đồng thuận/phân xử và hạn chế.
 
 ## 3. Lệnh chạy lại kết quả (`python -m dms_lab`)
 
@@ -57,4 +57,3 @@ python -m dms_lab check --input work/verify_sub_after --out work/verify_sub_repo
 ```
 
 Ghi chú kiểm thử mã nguồn & offline demo: `python -m pytest -q` (`84 passed, 1 skipped`) và `python -m dms_lab demo rehearse --mode offline` (`PASS`).
-
