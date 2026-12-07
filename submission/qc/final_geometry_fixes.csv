@@ -1,0 +1,21 @@
+task_id,frame,point_id,old_x,old_y,new_x,new_y,confirmed_error,evidence,status
+48,0,10,319.58,257.51,320.0,260.0,0,original image crop in work/final-review/nose-*.png,fixed
+48,0,11,319.34,272.61,320.0,276.0,0,original image crop in work/final-review/nose-*.png,fixed
+48,0,12,319.15,287.69,320.0,292.0,0,original image crop in work/final-review/nose-*.png,fixed
+48,0,13,318.93,302.79,320.0,308.0,1,original image crop in work/final-review/nose-*.png,fixed
+48,1,10,356.21,232.04,354.0,232.0,0,original image crop in work/final-review/nose-*.png,fixed
+48,1,11,356.96,248.16,354.0,250.67,0,original image crop in work/final-review/nose-*.png,fixed
+48,1,12,357.78,264.23,354.0,269.33,1,original image crop in work/final-review/nose-*.png,fixed
+48,1,13,358.49,280.36,354.0,288.0,1,original image crop in work/final-review/nose-*.png,fixed
+48,2,10,319.55,257.44,320.0,260.0,0,original image crop in work/final-review/nose-*.png,fixed
+48,2,11,319.32,272.43,320.0,276.0,0,original image crop in work/final-review/nose-*.png,fixed
+48,2,12,319.15,287.41,320.0,292.0,0,original image crop in work/final-review/nose-*.png,fixed
+48,2,13,318.96,302.42,320.0,308.0,1,original image crop in work/final-review/nose-*.png,fixed
+50,1,10,319.51,224.03,320.0,233.0,1,original image crop in work/final-review/nose-*.png,fixed
+50,1,11,318.96,241.08,320.0,251.33,1,original image crop in work/final-review/nose-*.png,fixed
+50,1,12,318.44,258.08,320.0,269.67,1,original image crop in work/final-review/nose-*.png,fixed
+50,1,13,317.83,275.16,320.0,288.0,1,original image crop in work/final-review/nose-*.png,fixed
+50,2,10,319.09,222.52,320.0,233.0,1,original image crop in work/final-review/nose-*.png,fixed
+50,2,11,319.07,240.39,320.0,251.33,1,original image crop in work/final-review/nose-*.png,fixed
+50,2,12,319.11,258.16,320.0,269.67,1,original image crop in work/final-review/nose-*.png,fixed
+50,2,13,319.07,276.02,320.0,288.0,1,original image crop in work/final-review/nose-*.png,fixed
