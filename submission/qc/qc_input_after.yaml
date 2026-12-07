@@ -1,0 +1,29 @@
+layers:
+- name: A_state_frames
+  sample_n: 97
+  confirmed_errors: 0
+- name: A_landmark_points
+  sample_n: 84
+  confirmed_errors: 0
+- name: B_events
+  sample_n: 4
+  confirmed_errors: 0
+permission_ok: true
+reference_ok: true
+guideline_ok: true
+coverage_ok: true
+review_complete: true
+notes:
+- QC acceptance applies to reviewed samples; no gold-based whole-batch accuracy claim.
+- State sampled frames enumerated in qc/visual_review_samples.json. Event sample includes
+  3 confirmed events and 1 correctly pending boundary event; additional negative short-event
+  cases visually reviewed.
+- 'Landmark quantitative sample: previous 64 distinct reviewed points plus 20 nose
+  points on 5 c2/c3 anchors = 84. Before errors 42 + 12 = 54; after all corrected.
+  Other points reviewed qualitatively in all 12 overlays.'
+- Sampling targets transitions, flags and disagreements; not a random representative
+  sample. Reviewer is AI with visual estimation limitations, especially real faces.
+- All 54 form items reviewed within stated sample scope. Three remaining automatic
+  flags have documented accepted dispositions.
+- R2 was manually annotated by Cao Quang Linh without AI; initial agreement is in qc/agreement.json;
+  coordinate corrections informed by adjudication and original pixels.

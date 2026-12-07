@@ -118,7 +118,7 @@
     "g01-c3_f00217.png",
     "g01-c3r_lapa_3499930831_0.jpg"
   ],
-  "review_method": "State contact sheets, before/after transition samples; all 12 landmark overlays; nose crops; AI r2 c1 transition evidence. Coordinates visually estimated, no gold accessed.",
+  "review_method": "State contact sheets, before/after transition samples; all 12 landmark overlays; nose crops; independent human R2 c1 transition evidence. Coordinates visually estimated, no gold accessed.",
   "reviewer": "Codex",
   "reviewed_at": "2026-12-07T05:20:32.195950+00:00"
 }
