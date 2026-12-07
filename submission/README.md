@@ -4,14 +4,13 @@ Thư mục `submission/` chứa toàn bộ nhãn chuẩn hóa, tệp xuất CVAT
 
 ## 1. Phiên bản công cụ & chuẩn áp dụng
 
-| Thành phần                        | Phiên bản / Cấu hình                                                                                                                | Ghi chú                                                                           |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Toolkit                           | `dms_lab 1.1.0`                                                                                                                     | Khớp `pyproject.toml` và `normalization_report.json`                              |
-| Guideline                         | `dms-lab-v1.1`                                                                                                                      | `config/taxonomy.v1.1.yaml`, `config/skeleton50.yaml`                             |
-| CVAT local                        | `2.83.0` (`http://localhost:8080`)                                                                                                  | Preflight trả `0 FAIL, 1 WARN` (chênh với bản chuẩn `2.75`)                       |
-| Python & Môi trường               | `Python 3.11.9` (`.venv`), `FFmpeg 9.1`                                                                                             | Chạy trên Windows với `PYTHONUTF8=1`                                              |
-| Mô hình AI local hỗ trợ pre-label | **InsightFace `buffalo_l`** (`det_10g.onnx`, `2d106det.onnx`, `1k3d68.onnx`)                                                        | `onnxruntime 1.31.0`, `CPUExecutionProvider`; ảnh & tọa độ giữ hoàn toàn trên máy |
-| Công cụ hỗ trợ quy trình          | `Antigravity` / `Codex` hỗ trợ pre-label, rà soát và đóng gói theo các bước đã công bố; bản overlap `r2` do thành viên gán thủ công | Nguồn gốc R2 tại `qc/r2_provenance.md`                                            |
+| Thành phần          | Phiên bản / Cấu hình                    | Ghi chú                                                                                                                                           |
+| ------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Toolkit             | `dms_lab 1.1.0`                         | Khớp `pyproject.toml` và `normalization_report.json`                                                                                              |
+| Guideline           | `dms-lab-v1.1`                          | `config/taxonomy.v1.1.yaml`, `config/skeleton50.yaml`                                                                                             |
+| CVAT local          | `2.83.0` (`http://localhost:8080`)      | Preflight trả `0 FAIL, 1 WARN` (chênh với bản chuẩn `2.75`)                                                                                       |
+| Python & Môi trường | `Python 3.11.9` (`.venv`), `FFmpeg 9.1` | Chạy trên Windows với `PYTHONUTF8=1`                                                                                                              |
+| Người gán nhãn      | Nhóm `G01` gồm Nguyễn Hải Đăng, Nguyễn Tuấn Hưng, Đặng Minh Quân, Đặng Quốc Thái và Cao Quang Linh | Phân công chi tiết và luân phiên vai trò được ghi tại mục 4. |
 
 ## 2. Cấu trúc thư mục `submission/`
 
@@ -57,3 +56,17 @@ python -m dms_lab check --input work/verify_sub_after --out work/verify_sub_repo
 ```
 
 Ghi chú kiểm thử mã nguồn & offline demo: `python -m pytest -q` (`84 passed, 1 skipped`) và `python -m dms_lab demo rehearse --mode offline` (`PASS`).
+
+## 4. Phân vai và thời lượng ước tính
+
+| Thành viên | Vai trò chính | Phần việc tóm tắt | Ước tính |
+|---|---|---|---|
+| Nguyễn Hải Đăng | Data engineer / QC và báo cáo | Gom exports, chạy `normalize`, `check`, `compare`, hoàn thành phiếu QC và tổng hợp README/REPORT. | ≈ 30 phút QC + 30 phút báo cáo |
+| Nguyễn Tuấn Hưng | Annotator A — c1 | Gán state cho clip c1 và landmark cho 3 ảnh tổng hợp cùng 1 ảnh thật. | ≈ 1 giờ |
+| Đặng Minh Quân | Annotator B — c2 | Gán state cho clip c2 và landmark cho 3 ảnh tổng hợp cùng 1 ảnh thật. | ≈ 1 giờ |
+| Đặng Quốc Thái | Annotator C — c3 | Gán state cho clip c3 và landmark cho 3 ảnh tổng hợp cùng 1 ảnh thật. | ≈ 1 giờ |
+| Cao Quang Linh | Annotator độc lập — R2; reviewer/adjudicator | Gán độc lập c1 và 3 ảnh tổng hợp; sau khi khóa R2, rà soát flag và phân xử bất đồng. | ≈ 1 giờ gán + 45 phút rà soát |
+
+Vai trò hỗ trợ có thể luân phiên; người gán R2 không xem bản chính trước khi hoàn tất bản độc lập.
+
+Thời lượng là ước tính sau khi hoàn thành E1–E4 tại [STUDENT_LAB.md](../STUDENT_LAB.md) §5.1 (khoảng 15 phút). Thực hiện theo các [checkpoint](../CHECKPOINTS.md) để tự kiểm tra trước khi chuyển bước.

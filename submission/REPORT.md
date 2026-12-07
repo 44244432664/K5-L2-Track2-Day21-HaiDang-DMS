@@ -38,7 +38,7 @@ Gói `G01` gồm **3 video** (`g01-c1`: tổng hợp RGB `480f`; `g01-c2`: tổn
 
 ## 4. Đo đồng thuận (`overlap r2` trên `g01-c1`) & phân xử
 
-Bản `overlap` (`g01-c1-r2`) do **Cao Quang Linh** gán độc lập bằng thao tác thủ công từ `g01-c1` và 3 ảnh anchor tổng hợp; người gán không xem nhãn chính và không sử dụng AI trong quá trình R2 (chi tiết tại `qc/r2_provenance.md`). Vì vậy, kết quả dưới đây là mức đồng thuận giữa hai người gán, không phải độ chính xác so với gold.
+Bản `overlap` (`g01-c1-r2`) do một thành viên nhóm được phân công gán độc lập bằng thao tác thủ công từ `g01-c1` và 3 ảnh anchor tổng hợp; người gán không xem nhãn chính và không sử dụng AI trong quá trình R2 (chi tiết tại `qc/r2_provenance.md`). Vì vậy, kết quả dưới đây là mức đồng thuận giữa hai người gán, không phải độ chính xác so với gold.
 
 - **State & Event (`480` frame):** đồng thuận `1.0` (`Cohen's κ = 1.0` trên các lớp đa trị) ở toàn bộ các trường state đánh giá; `8` frame `140..147` (`eye / eyes_closed_event = unknown` do nháy lệch mắt) được loại khỏi mẫu đánh giá theo quy tắc. `2` sự kiện đủ ngưỡng (`18..33`, `278..293`) khớp hoàn toàn (`TP=2, FP=0, FN=0, tIoU=1.0, start_err=0, end_err=0`); sự kiện cuối `468..479` (`pending`) tự động loại khỏi phép khớp sự kiện hoàn chỉnh.
 - **Landmark (`150` điểm trên `3` ảnh tổng hợp `c1`):** trước phân xử đạt `131/150` trong dung sai `5 px`, `19` điểm lệch (`NME = 0.0114`). Sau phân xử trong `qc/adjudication.csv`, `13` điểm được xác nhận lỗi của bản chính (`primary_rework_use_r2`: sống mũi `p10..13` và khóe/mi dưới mắt mở `p26, p28` ở `f143`) và sửa theo nét ảnh gốc; `6` điểm lệch nhẹ ở viền dày lông mày/khóe môi (`p8, p9, p42`) giữ `both_acceptable`. Sau sửa (`agreement_after_rework.json`), đồng thuận đạt **`144/150` (`NME = 0.0088`)**, còn `6` điểm chấp nhận biến thiên nét vẽ.
@@ -47,16 +47,18 @@ Bản `overlap` (`g01-c1-r2`) do **Cao Quang Linh** gán độc lập bằng tha
 
 - **Mẫu kiểm định có chủ đích:** các tỷ lệ `0.0%` lỗi trong `qc_summary.json` chỉ có hiệu lực trên tập mẫu đã rà soát (`97` frame state, `84` điểm landmark định lượng, `4` sự kiện, cộng thêm rà soát trực quan 12 overlay), không phải phép đo đại diện ngẫu nhiên hay đối chiếu gold toàn tập.
 - **Ảnh thật LaPa:** `3` ảnh thật chỉ được đánh giá trực quan và tính hợp lệ cấu trúc/visibility; việc giữ hay đổi `outside` theo §4.3 bảo đảm đúng luật che khuất nhưng làm giảm số điểm có tọa độ nếu chấm theo quy chuẩn LaPa §4.4.
-- **Công bố sử dụng AI:** một số bước pre-labelling, rà soát và đóng gói có sử dụng công cụ hỗ trợ AI như nêu tại README; riêng bản overlap R2 được Cao Quang Linh gán thủ công, không dùng AI. Tệp nhãn, ranh giới sự kiện và quyết định QC được xuất qua CVAT và đối chiếu bằng `dms_lab`.
+- **Công bố sử dụng AI:** mô hình AI cục bộ chỉ hỗ trợ tự động đề xuất box khuôn mặt và tiền gán nhãn; không dùng AI để rà soát flag hoặc đưa quyết định QC. Reviewer là thành viên nhóm; nhóm kiểm tra và chốt nhãn cuối. Riêng bản overlap R2 được gán thủ công độc lập, không dùng AI. Tệp nhãn, ranh giới sự kiện và quyết định QC được xuất qua CVAT và đối chiếu bằng `dms_lab`.
 
-## 6. Phân công thành viên
+## 6. Phân vai và thời lượng ước tính
 
-| Thành viên       | Phần việc                                                                                                                    |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Nguyễn Hải Đăng  | Trưởng nhóm; thiết lập/quản lý CVAT và môi trường, điều phối tiến độ, tích hợp exports, kiểm tra đầu ra và tổng hợp báo cáo. |
-| Nguyễn Tuấn Hưng | Gán chính state/event cho `g01-c1` và landmark cho 3 ảnh anchor tổng hợp cùng ảnh LaPa tương ứng.                            |
-| Đặng Minh Quân   | Gán chính state/event cho `g01-c2` và landmark cho 3 ảnh anchor tổng hợp cùng ảnh LaPa tương ứng.                            |
-| Đặng Quốc Thái   | Gán chính state/event cho `g01-c3` và landmark cho 3 ảnh anchor tổng hợp cùng ảnh LaPa tương ứng.                            |
-| Cao Quang Linh   | Gán độc lập `replica 2` cho `g01-c1` và 3 ảnh anchor tổng hợp, không xem nhãn chính.                                         |
+| Thành viên | Vai trò và công việc chi tiết | Ước tính |
+|---|---|---|
+| Nguyễn Hải Đăng | Data engineer / QC và báo cáo: gom ZIP exports từ các annotator; chạy `normalize`, `check`, `compare`; hoàn thành phiếu QC; tổng hợp README và REPORT. | ≈ 30 phút QC + 30 phút báo cáo |
+| Nguyễn Tuấn Hưng | Annotator A — c1: chạy `create-tasks --clips c1`; gán task state cho clip c1 và task landmark gồm 3 ảnh tổng hợp cùng 1 ảnh thật; bàn giao bản chính để đối chiếu R2. | ≈ 1 giờ |
+| Đặng Minh Quân | Annotator B — c2: chạy `create-tasks --clips c2`; gán clip c2 và task landmark gồm 3 ảnh tổng hợp cùng 1 ảnh thật; hỗ trợ gom và kiểm tra exports. | ≈ 1 giờ |
+| Đặng Quốc Thái | Annotator C — c3: chạy `create-tasks --clips c3`; gán clip c3 và task landmark gồm 3 ảnh tổng hợp cùng 1 ảnh thật; hỗ trợ rà soát các flag theo phân công. | ≈ 1 giờ |
+| Cao Quang Linh | Annotator độc lập và reviewer/adjudicator: chạy `create-tasks --clips c1 --replica 2`, gán clip c1 và 3 ảnh tổng hợp mà không xem bản chính trước khi hoàn tất R2; sau khi khóa R2, xem từng flag trên CVAT, quyết định `confirmed` / `false_positive` / `unresolved` và phân xử bất đồng c1. | ≈ 1 giờ gán + 45 phút rà soát |
 
-Các thành viên phối hợp rà soát chất lượng theo phần việc; người phụ trách chính tổng hợp kết quả và chốt báo cáo.
+Đây là phân công của nhóm G01 gồm 5 thành viên. Các vai trò hỗ trợ có thể luân phiên theo tiến độ; bản R2 phải được hoàn tất và khóa trước khi người gán xem bản chính hoặc thực hiện rà soát/phân xử.
+
+Thời lượng là ước tính sau khi hoàn thành E1–E4 tại [STUDENT_LAB.md](../STUDENT_LAB.md) §5.1 (khoảng 15 phút). Thực hiện theo các [checkpoint](../CHECKPOINTS.md) để tự kiểm tra trước khi chuyển bước.

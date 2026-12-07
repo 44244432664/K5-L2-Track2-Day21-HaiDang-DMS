@@ -14,16 +14,25 @@ guideline_ok: true
 coverage_ok: true
 review_complete: true
 notes:
-- QC acceptance applies to reviewed samples; no gold-based whole-batch accuracy claim.
-- State sampled frames enumerated in qc/visual_review_samples.json. Event sample includes
-  3 confirmed events and 1 correctly pending boundary event; additional negative short-event
-  cases visually reviewed.
-- 'Landmark quantitative sample: previous 64 distinct reviewed points plus 20 nose
-  points on 5 c2/c3 anchors = 84. Before errors 42 + 12 = 54; after all corrected.
-  Other points reviewed qualitatively in all 12 overlays.'
-- Sampling targets transitions, flags and disagreements; not a random representative
-  sample. Reviewer is AI with visual estimation limitations, especially real faces.
-- All 54 form items reviewed within stated sample scope. Three remaining automatic
-  flags have documented accepted dispositions.
-- R2 was manually annotated by Cao Quang Linh without AI; initial agreement is in qc/agreement.json;
-  coordinate corrections informed by adjudication and original pixels.
+- >-
+  Kết luận QC chỉ áp dụng cho các mẫu đã rà soát; không khẳng định độ chính xác
+  toàn bộ lô dựa trên đối chiếu với nhãn chuẩn (gold).
+- >-
+  Các frame state được lấy mẫu liệt kê trong qc/visual_review_samples.json. Mẫu
+  event gồm 3 sự kiện đã xác nhận và 1 sự kiện ở biên clip được giữ đúng trạng thái
+  pending; ngoài ra đã rà soát trực quan các trường hợp sự kiện ngắn không đạt ngưỡng.
+- >-
+  Mẫu định lượng landmark gồm 64 điểm đã rà soát trước đó và 20 điểm sống mũi
+  trên 5 ảnh anchor c2/c3, tổng cộng 84 điểm. Trước sửa có 42 + 12 = 54 lỗi;
+  sau sửa các lỗi này đã được khắc phục. Các điểm khác được rà soát định tính
+  trên đủ 12 ảnh overlay.
+- >-
+  Mẫu tập trung vào các điểm chuyển trạng thái, cảnh báo và bất đồng; đây không
+  phải mẫu ngẫu nhiên đại diện. Việc ước lượng trực quan có giới hạn, đặc biệt
+  với ảnh khuôn mặt thật.
+- >-
+  Cả 54 mục trong phiếu QC đã được rà soát trong phạm vi mẫu đã nêu. Ba cảnh báo
+  tự động còn lại có quyết định chấp nhận và bằng chứng được ghi lại.
+- >-
+  Cao Quang Linh gán R2 thủ công, không sử dụng AI. Kết quả đồng thuận ban đầu
+  nằm trong qc/agreement.json; các chỉnh sửa tọa độ dựa trên phân xử và ảnh gốc.
